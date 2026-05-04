@@ -85,10 +85,10 @@ export default function Contact() {
                 <HiLocationMarker style={{ color: '#9CA3AF', fontSize: '1.1rem' }} />
                 <span className="text-sm" style={{ color: '#9CA3AF' }}>Hyderabad, India</span>
               </div>
-              <div className="flex items-center gap-3">
+              {/* <div className="flex items-center gap-3">
                 <HiPhone style={{ color: '#9CA3AF', fontSize: '1.1rem' }} />
                 <span className="text-sm" style={{ color: '#9CA3AF' }}>+91 YOUR_NUMBER</span>
-              </div>
+              </div> */}
             </div>
             <div className="flex gap-5">
               <a href="https://github.com/JakkawarRajesh" target="_blank" rel="noreferrer"
