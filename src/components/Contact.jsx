@@ -79,7 +79,7 @@ export default function Contact() {
             <div className="space-y-6 mb-10">
               <div className="flex items-center gap-3">
                 <HiMail style={{ color: '#9CA3AF', fontSize: '1.1rem' }} />
-                <span className="text-sm" style={{ color: '#9CA3AF' }}>rajesh@email.com</span>
+                <span className="text-sm" style={{ color: '#9CA3AF' }}>jakkawar.rajesh.03@gmail.com</span>
               </div>
               <div className="flex items-center gap-3">
                 <HiLocationMarker style={{ color: '#9CA3AF', fontSize: '1.1rem' }} />
