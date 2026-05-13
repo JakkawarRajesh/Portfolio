@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import locatorBabel from '@locator/babel-jsx'
 
 export default defineConfig(({ mode }) => ({
+  server: { host: true },
   plugins: [
     react({
       babel: {

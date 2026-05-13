@@ -18,14 +18,14 @@ export default function Navbar() {
       className="fixed top-0 w-full z-50 transition-all duration-300"
       style={{ background: scrolled ? 'rgba(28,28,28,0.95)' : 'transparent', backdropFilter: scrolled ? 'blur(10px)' : 'none', borderBottom: scrolled ? '1px solid #2B2B2B' : 'none' }}
     >
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between relative">
         <a href="#home" className="text-xl" style={{ letterSpacing: '0.05em', fontFamily: 'Georgia, serif' }}>
           <span style={{ color: '#E5E7EB', fontWeight: '800', fontSize: '1.2rem' }}>Full Stack</span>{' '}
           <span style={{ color: '#9CA3AF', fontWeight: '400', fontSize: '1rem', fontStyle: 'italic' }}>Web Developer</span>
         </a>
 
         {/* Desktop */}
-        <ul className="hidden md:flex gap-8">
+        <ul className="hidden md:flex gap-8 absolute left-1/2 -translate-x-1/2">
           {links.map(l => (
             <li key={l}>
               <a

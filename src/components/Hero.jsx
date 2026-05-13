@@ -1,8 +1,42 @@
+import { useEffect, useRef } from 'react'
+import Typed from 'typed.js'
 import { HiArrowDown } from 'react-icons/hi'
 import { FaGithub, FaLinkedin, FaDev } from 'react-icons/fa'
 
 export default function Hero() {
+  const typedRef = useRef(null)
+  const cursorRef = useRef(null)
+
+  useEffect(() => {
+    const typed = new Typed(typedRef.current, {
+      strings: ['Senior Software Engineer', 'Frontend Developer', 'Fullstack Developer', 'React & Next.js Expert'],
+      typeSpeed: 55,
+      backSpeed: 35,
+      backDelay: 1800,
+      loop: true,
+    })
+    return () => typed.destroy()
+  }, [])
+
+  useEffect(() => {
+    const cursor = cursorRef.current
+    const move = (e) => {
+      cursor.style.left = e.clientX + 'px'
+      cursor.style.top = e.clientY + 'px'
+    }
+    const grow = () => cursor.classList.add('cursor-grow')
+    const shrink = () => cursor.classList.remove('cursor-grow')
+    document.addEventListener('mousemove', move)
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', grow)
+      el.addEventListener('mouseleave', shrink)
+    })
+    return () => document.removeEventListener('mousemove', move)
+  }, [])
+
   return (
+    <>
+      <div ref={cursorRef} className="custom-cursor" />
     <section
       id="home"
       className="min-h-screen flex flex-col md:flex-row relative overflow-hidden"
@@ -50,8 +84,8 @@ export default function Hero() {
           <h1 className="text-5xl md:text-6xl font-bold mb-4 animate-on-scroll fade-up is-visible" style={{ color: '#E5E7EB', lineHeight: 1.1 }}>
             J <span style={{ color: '#FFFFFF' }}>Rajesh</span>
           </h1>
-          <h2 className="text-lg md:text-xl font-light mb-6 animate-on-scroll fade-up is-visible delay-100" style={{ color: '#9CA3AF' }}>
-            Senior Software Engineer · Frontend & Fullstack Developer
+          <h2 className="text-lg md:text-xl font-light mb-6 animate-on-scroll fade-up is-visible delay-100" style={{ color: '#9CA3AF', minHeight: '1.75rem' }}>
+            <span ref={typedRef} />
           </h2>
           <p className="text-sm md:text-base mb-10 leading-relaxed animate-on-scroll fade-up is-visible delay-200" style={{ color: '#6B7280' }}>
             Building scalable, high-performance web applications with React, Next.js, and modern cloud technologies.
@@ -109,5 +143,6 @@ export default function Hero() {
         </div>
       </div>
     </section>
+    </>
   )
 }

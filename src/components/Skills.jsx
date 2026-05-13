@@ -88,8 +88,20 @@ function CategoryRow({ cat, index }) {
       <div className="flex flex-wrap gap-3">
         {cat.skills.map(({ name, icon: Icon, color }) => (
           <div key={name}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 hover:-translate-y-1 cursor-default"
-            style={{ background: '#2B2B2B', border: '1px solid #374151' }}>
+            className="flex items-center gap-2 px-4 py-2 rounded-lg cursor-default skill-card"
+            style={{ background: '#2B2B2B', border: '1px solid #374151' }}
+            onMouseMove={e => {
+              const r = e.currentTarget.getBoundingClientRect()
+              const x = ((e.clientY - r.top) / r.height - 0.5) * 14
+              const y = ((e.clientX - r.left) / r.width - 0.5) * -14
+              e.currentTarget.style.transform = `perspective(500px) rotateX(${x}deg) rotateY(${y}deg) scale(1.08)`
+              e.currentTarget.style.boxShadow = '0 16px 32px rgba(0,0,0,0.4)'
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.transform = ''
+              e.currentTarget.style.boxShadow = ''
+            }}
+          >
             <Icon style={{ color, fontSize: '1.1rem' }} />
             <span className="text-sm font-medium" style={{ color: '#E5E7EB' }}>{name}</span>
           </div>
