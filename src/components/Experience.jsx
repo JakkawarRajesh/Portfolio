@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import useAnim from '../hooks/useAnim'
 
 const experiences = [
   {
@@ -46,23 +46,6 @@ const experiences = [
     ],
   },
 ]
-
-function useAnim() {
-  const ref = useRef(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const ob = new IntersectionObserver(function(entries) {
-      if (entries[0].isIntersecting) {
-        el.classList.add('is-visible')
-        ob.disconnect()
-      }
-    }, { threshold: 0.15 })
-    ob.observe(el)
-    return function() { ob.disconnect() }
-  }, [])
-  return ref
-}
 
 function ExperienceCard({ exp, i }) {
   const ref = useAnim()

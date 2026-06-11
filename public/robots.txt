@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jrajesh.dev/sitemap.xml
+Sitemap: https://www.jrajesh.in/sitemap.xml

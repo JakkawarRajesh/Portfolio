@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react'
 import { FaExternalLinkAlt } from 'react-icons/fa'
+import useAnim from '../hooks/useAnim'
+import useParallaxTilt from '../hooks/useParallaxTilt'
 
 const projects = [
   {
@@ -28,27 +29,12 @@ const projects = [
   },
 ]
 
-function useAnim() {
-  const ref = useRef(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const ob = new IntersectionObserver(function(entries) {
-      if (entries[0].isIntersecting) {
-        el.classList.add('is-visible')
-        ob.disconnect()
-      }
-    }, { threshold: 0.15 })
-    ob.observe(el)
-    return function() { ob.disconnect() }
-  }, [])
-  return ref
-}
-
 function ProjectCard({ p, i }) {
   const ref = useAnim()
+  const tiltRef = useParallaxTilt({ intensity: 5, max: 8 })
   const delays = ['delay-100', 'delay-200', 'delay-300']
   return (
+    <div ref={tiltRef} style={{ willChange: 'transform' }}>
     <div ref={ref}
       className={`animate-on-scroll scale-up ${delays[i] || ''} rounded-xl overflow-hidden group transition-transform duration-300 hover:-translate-y-2`}
       style={{ background: '#1C1C1C', border: '1px solid #374151' }}
@@ -81,6 +67,7 @@ function ProjectCard({ p, i }) {
           View Project <FaExternalLinkAlt className="text-xs" />
         </a>
       </div>
+    </div>
     </div>
   )
 }

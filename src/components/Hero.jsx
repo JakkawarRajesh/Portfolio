@@ -20,23 +20,38 @@ export default function Hero() {
 
   useEffect(() => {
     const cursor = cursorRef.current
+    if (!cursor) return
+
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches
+    if (!isFinePointer) {
+      cursor.style.display = 'none'
+      return
+    }
+
     const move = (e) => {
       cursor.style.left = e.clientX + 'px'
       cursor.style.top = e.clientY + 'px'
     }
-    const grow = () => cursor.classList.add('cursor-grow')
-    const shrink = () => cursor.classList.remove('cursor-grow')
+    const onOver = (e) => {
+      if (e.target.closest('a, button')) cursor.classList.add('cursor-grow')
+    }
+    const onOut = (e) => {
+      if (e.target.closest('a, button')) cursor.classList.remove('cursor-grow')
+    }
+
     document.addEventListener('mousemove', move)
-    document.querySelectorAll('a, button').forEach(el => {
-      el.addEventListener('mouseenter', grow)
-      el.addEventListener('mouseleave', shrink)
-    })
-    return () => document.removeEventListener('mousemove', move)
+    document.addEventListener('mouseover', onOver)
+    document.addEventListener('mouseout', onOut)
+    return () => {
+      document.removeEventListener('mousemove', move)
+      document.removeEventListener('mouseover', onOver)
+      document.removeEventListener('mouseout', onOut)
+    }
   }, [])
 
   return (
     <>
-      <div ref={cursorRef} className="custom-cursor" />
+      <div ref={cursorRef} className="custom-cursor" aria-hidden="true" />
     <section
       id="home"
       className="min-h-screen flex flex-col md:flex-row relative overflow-hidden"
@@ -50,12 +65,14 @@ export default function Hero() {
           className="w-full h-full object-cover absolute inset-0"
           style={{ minHeight: '420px', objectPosition: 'center top' }}
           onError={e => {
-            e.target.style.display = 'none'
-            e.target.nextSibling.style.display = 'flex'
+            e.currentTarget.style.display = 'none'
+            const fallback = e.currentTarget.parentElement.querySelector('[data-image-fallback]')
+            if (fallback) fallback.style.display = 'flex'
           }}
         />
         {/* Fallback */}
         <div
+          data-image-fallback
           className="w-full h-full absolute inset-0 hidden items-center justify-center text-8xl font-bold"
           style={{ background: '#2B2B2B', color: '#E5E7EB' }}
         >

@@ -31,8 +31,8 @@ export default function Navbar() {
                 href={`#${l.toLowerCase()}`}
                 className="text-sm font-medium transition-colors duration-200 hover:text-teal-400"
                 style={{ color: '#9CA3AF' }}
-                onMouseEnter={e => e.target.style.color = '#FFFFFF'}
-                onMouseLeave={e => e.target.style.color = '#9CA3AF'}
+                onMouseEnter={e => e.currentTarget.style.color = '#FFFFFF'}
+                onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}
               >
                 {l}
               </a>

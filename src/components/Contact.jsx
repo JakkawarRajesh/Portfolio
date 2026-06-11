@@ -1,28 +1,12 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef } from 'react'
 import emailjs from '@emailjs/browser'
-import { HiMail, HiLocationMarker, HiPhone } from 'react-icons/hi'
+import { HiMail, HiLocationMarker } from 'react-icons/hi'
 import { FaGithub, FaLinkedin, FaDev } from 'react-icons/fa'
+import useAnim from '../hooks/useAnim'
 
 const SERVICE_ID = 'service_wqrifom'
 const TEMPLATE_ID = 'template_jfy5rn2'
 const PUBLIC_KEY = 'JupSVV8cx3e-E7hOb'
-
-function useAnim() {
-  const ref = useRef(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const ob = new IntersectionObserver(function(entries) {
-      if (entries[0].isIntersecting) {
-        el.classList.add('is-visible')
-        ob.disconnect()
-      }
-    }, { threshold: 0.15 })
-    ob.observe(el)
-    return function() { ob.disconnect() }
-  }, [])
-  return ref
-}
 
 export default function Contact() {
   const formRef = useRef()
@@ -85,10 +69,6 @@ export default function Contact() {
                 <HiLocationMarker style={{ color: '#9CA3AF', fontSize: '1.1rem' }} />
                 <span className="text-sm" style={{ color: '#9CA3AF' }}>Hyderabad, India</span>
               </div>
-              {/* <div className="flex items-center gap-3">
-                <HiPhone style={{ color: '#9CA3AF', fontSize: '1.1rem' }} />
-                <span className="text-sm" style={{ color: '#9CA3AF' }}>+91 YOUR_NUMBER</span>
-              </div> */}
             </div>
             <div className="flex gap-5">
               <a href="https://github.com/JakkawarRajesh" target="_blank" rel="noreferrer"

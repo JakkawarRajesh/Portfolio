@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import useAnim from '../hooks/useAnim'
 import {
   SiJavascript, SiTypescript, SiPython, SiGraphql,
   SiReact, SiNextdotjs, SiRedux, SiTailwindcss, SiMui,
@@ -60,23 +60,6 @@ const categories = [
   },
 ]
 
-function useAnim() {
-  const ref = useRef(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const ob = new IntersectionObserver(function(entries) {
-      if (entries[0].isIntersecting) {
-        el.classList.add('is-visible')
-        ob.disconnect()
-      }
-    }, { threshold: 0.15 })
-    ob.observe(el)
-    return function() { ob.disconnect() }
-  }, [])
-  return ref
-}
-
 function CategoryRow({ cat, index }) {
   const ref = useAnim()
   const delays = ['', 'delay-100', 'delay-200', 'delay-300', 'delay-400']
@@ -130,22 +113,41 @@ export default function Skills() {
 
         <div ref={certRef} className="animate-on-scroll fade-up mt-16">
           <p className="text-sm tracking-widest uppercase mb-8" style={{ color: '#6B7280' }}>Certifications</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { title: 'JavaScript', level: 'Intermediate', issuer: 'HackerRank' },
-              { title: 'SQL', level: 'Advanced', issuer: 'HackerRank' },
+              { title: 'Python', level: 'Basic', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/iframe/08b47b2a6694' },
+              { title: 'JavaScript', level: 'Intermediate', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/iframe/31eb70e7e9ef' },
+              { title: 'SQL', level: 'Advanced', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/iframe/8c7e1dc3e95a' },
             ].map(cert => (
-              <div key={cert.title} className="flex items-center gap-5 py-5"
-                style={{ borderBottom: '1px solid #2B2B2B' }}>
+              <a
+                key={cert.title}
+                href={cert.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`View ${cert.title} certificate on HackerRank`}
+                className="flex items-center gap-5 py-5 px-4 rounded-lg group transition-all duration-300 hover:-translate-y-1"
+                style={{ borderBottom: '1px solid #2B2B2B', background: 'transparent' }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = '#2B2B2B'
+                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,234,100,0.08)'
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = 'transparent'
+                  e.currentTarget.style.boxShadow = 'none'
+                }}
+              >
                 <div className="relative">
                   <SiHackerrank style={{ color: '#00EA64', fontSize: '2rem' }} />
                   <FaMedal style={{ color: '#FFD700', fontSize: '0.85rem', position: 'absolute', bottom: '-4px', right: '-4px' }} />
                 </div>
-                <div>
-                  <p className="text-base font-semibold" style={{ color: '#E5E7EB' }}>{cert.title}</p>
+                <div className="flex-1">
+                  <p className="text-base font-semibold flex items-center gap-1" style={{ color: '#E5E7EB' }}>
+                    {cert.title}
+                    <span className="text-xs opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: '#9CA3AF' }}>↗</span>
+                  </p>
                   <p className="text-sm" style={{ color: '#6B7280' }}>{cert.level} · {cert.issuer}</p>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </div>
