@@ -1,4 +1,5 @@
 import useAnim from '../hooks/useAnim'
+import useScrollProgress from '../hooks/useScrollProgress'
 
 const experiences = [
   {
@@ -49,12 +50,15 @@ const experiences = [
 
 function ExperienceCard({ exp, i }) {
   const ref = useAnim()
+  const isLeft = i % 2 === 0
   return (
-    <div ref={ref} className={`animate-on-scroll ${i % 2 === 0 ? 'fade-left' : 'fade-right'} relative flex flex-col md:flex-row gap-8 mb-16 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
-      <div className="absolute left-0 md:left-1/2 w-4 h-4 rounded-full border-2 top-1 z-10"
-        style={{ background: '#FFFFFF', borderColor: '#FFFFFF', transform: 'translateX(-50%)' }}
-      />
-      <div className={`md:w-1/2 pl-8 md:pl-0 ${i % 2 === 0 ? 'md:pr-12' : 'md:pl-12'}`}>
+    <div ref={ref} className={`animate-on-scroll ${isLeft ? 'fade-left' : 'fade-right'} relative flex flex-col md:flex-row gap-8 mb-16 ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+      {/* Timeline dot */}
+      <div className="timeline-dot absolute left-0 md:left-1/2 w-4 h-4 rounded-full top-1 z-20" />
+      {/* Horizontal connector — draws from timeline to the card */}
+      <div className={`timeline-connector hidden md:block absolute top-3 z-10 ${isLeft ? 'timeline-connector-left' : 'timeline-connector-right'}`} />
+
+      <div className={`md:w-1/2 pl-8 md:pl-0 ${isLeft ? 'md:pr-12' : 'md:pl-12'}`}>
         <div className="rounded-xl p-6" style={{ background: '#2B2B2B', border: '1px solid #374151' }}>
           <div className="flex items-start justify-between flex-wrap gap-2 mb-3">
             <div>
@@ -95,6 +99,8 @@ function ExperienceCard({ exp, i }) {
 
 export default function Experience() {
   const headRef = useAnim()
+  const [timelineRef, progress] = useScrollProgress()
+
   return (
     <section id="experience" className="py-24 px-6" style={{ background: '#1C1C1C' }}>
       <div className="max-w-4xl mx-auto">
@@ -102,8 +108,36 @@ export default function Experience() {
           <p className="text-sm font-medium tracking-widest uppercase mb-2 text-center" style={{ color: '#FFFFFF' }}>Career</p>
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-16" style={{ color: '#E5E7EB' }}>Work Experience</h2>
         </div>
-        <div className="relative">
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px" style={{ background: '#2B2B2B', transform: 'translateX(-50%)' }} />
+        <div ref={timelineRef} className="relative">
+          {/* Base gray timeline line */}
+          <div
+            className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px"
+            style={{ background: '#2B2B2B', transform: 'translateX(-50%)' }}
+          />
+          {/* Scroll-linked white fill */}
+          <div
+            className="absolute left-0 md:left-1/2 top-0 w-px pointer-events-none"
+            style={{
+              height: `${progress * 100}%`,
+              background: 'linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 30%, #FFFFFF 100%)',
+              transform: 'translateX(-50%)',
+              boxShadow: '0 0 10px rgba(255,255,255,0.35)',
+              transition: 'height 0.12s linear',
+            }}
+          />
+          {/* Glowing travelling head */}
+          <div
+            className="absolute left-0 md:left-1/2 w-2.5 h-2.5 rounded-full pointer-events-none"
+            style={{
+              top: `${progress * 100}%`,
+              background: '#FFFFFF',
+              boxShadow: '0 0 14px rgba(255,255,255,0.9), 0 0 30px rgba(255,255,255,0.4)',
+              transform: 'translate(-50%, -50%)',
+              opacity: progress > 0.005 && progress < 0.995 ? 1 : 0,
+              transition: 'opacity 0.3s, top 0.12s linear',
+            }}
+          />
+
           {experiences.map((exp, i) => (
             <ExperienceCard key={i} exp={exp} i={i} />
           ))}

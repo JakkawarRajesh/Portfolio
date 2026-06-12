@@ -89,6 +89,206 @@ body {
   }
 }
 
+/* ── Navbar Brand Title ── */
+.brand-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.01em;
+  color: #E5E7EB;
+  text-decoration: none;
+}
+
+/* ── Featured Projects ── */
+.project-card {
+  isolation: isolate;
+}
+
+/* Monochrome image, color reveal on hover */
+.project-image {
+  filter: grayscale(100%) contrast(1.08) brightness(0.85);
+  transition: filter 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-card:hover .project-image {
+  filter: grayscale(0%) contrast(1) brightness(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-image { transition: none !important; }
+}
+.project-card:hover {
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45),
+              0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+/* Cursor spotlight overlay */
+.project-spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.09),
+    transparent 45%
+  );
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+.project-card:hover .project-spotlight {
+  opacity: 1;
+}
+
+/* Editorial project number */
+.project-number {
+  position: absolute;
+  top: -22px;
+  right: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 8rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.035);
+  z-index: 3;
+  pointer-events: none;
+  transition: color 0.4s ease, transform 0.4s ease;
+}
+.project-card:hover .project-number {
+  color: rgba(255, 255, 255, 0.07);
+  transform: translateY(-2px);
+}
+
+/* Stack chips stagger-in once the card is visible */
+.stack-chip {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--chip-delay, 0ms),
+              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--chip-delay, 0ms),
+              background 0.2s ease;
+}
+.animate-on-scroll.is-visible .stack-chip {
+  opacity: 1;
+  transform: translateY(0);
+}
+.stack-chip:hover {
+  background: #FFFFFF !important;
+  color: #1C1C1C !important;
+}
+
+/* Tech-stack marquee */
+.tech-marquee {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: techMarquee 35s linear infinite;
+}
+.tech-marquee:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+.tech-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+.tech-marquee-item:hover {
+  color: rgba(255, 255, 255, 0.4);
+}
+.tech-marquee-sep {
+  color: rgba(255, 255, 255, 0.18);
+  font-size: 0.8rem;
+}
+@keyframes techMarquee {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-track { animation: none !important; }
+  .stack-chip { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ── Experience Timeline ── */
+.timeline-dot {
+  background: #1C1C1C;
+  border: 2px solid #4B5563;
+  transform: translateX(-50%) scale(0.8);
+  transition: background 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.timeline-dot::before,
+.timeline-dot::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+.animate-on-scroll.is-visible .timeline-dot {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.08),
+              0 0 18px rgba(255, 255, 255, 0.45);
+  transform: translateX(-50%) scale(1);
+}
+.animate-on-scroll.is-visible .timeline-dot::before {
+  animation: dotRing 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s 1 forwards;
+}
+.animate-on-scroll.is-visible .timeline-dot::after {
+  animation: dotRing 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.6s 1 forwards;
+}
+@keyframes dotRing {
+  0%   { opacity: 0.7; transform: scale(0.6); }
+  100% { opacity: 0;   transform: scale(2.4); }
+}
+
+/* Horizontal connector from timeline → card */
+.timeline-connector {
+  height: 1px;
+  width: 0;
+  background: linear-gradient(to right, rgba(255,255,255,0.7), rgba(75,85,99,0.2));
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+.timeline-connector-left {
+  right: 50%;
+  margin-right: 8px;
+  background: linear-gradient(to left, rgba(255,255,255,0.7), rgba(75,85,99,0.2));
+}
+.timeline-connector-right {
+  left: 50%;
+  margin-left: 8px;
+}
+.animate-on-scroll.is-visible .timeline-connector {
+  width: 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-dot,
+  .timeline-connector { transition: none !important; }
+  .timeline-dot::before,
+  .timeline-dot::after { animation: none !important; }
+}
+
 /* ── Footer Signature ── */
 .signature-wrap {
   position: relative;

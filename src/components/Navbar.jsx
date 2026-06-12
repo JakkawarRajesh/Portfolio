@@ -19,7 +19,7 @@ export default function Navbar() {
       style={{ background: scrolled ? 'rgba(28,28,28,0.95)' : 'transparent', backdropFilter: scrolled ? 'blur(10px)' : 'none', borderBottom: scrolled ? '1px solid #2B2B2B' : 'none' }}
     >
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between relative">
-        <a href="#home" className="text-xl" style={{ fontFamily: 'Georgia, serif', color: '#E5E7EB', fontWeight: '600', fontSize: '1.1rem', fontStyle: 'italic', letterSpacing: '0.03em' }}>
+        <a href="#home" className="brand-title">
           Full Stack Web Developer
         </a>
 
