@@ -695,6 +695,52 @@ export async function buildDeveloperScene(canvas) {
   const particles = new THREE.Points(particleGeo, particleMat)
   floatGroup.add(particles)
 
+  // Bottom "depth runway": a restrained spatial navigation layer that makes scrolling
+  // feel continuous instead of like separate 3D chapter snapshots.
+  const runway = new THREE.Group()
+  runway.position.set(0, -2.18, -1.2)
+  runway.rotation.x = -0.08
+  scene.add(runway)
+
+  const runwayGrid = track(new THREE.GridHelper(7.2, 18, TEAL_HEX, 0x343945))
+  runwayGrid.position.y = 0
+  runwayGrid.material.transparent = true
+  runwayGrid.material.opacity = 0.16
+  runway.add(runwayGrid)
+
+  const runwayCurveMat = track(
+    new THREE.MeshBasicMaterial({
+      color: TEAL_HEX,
+      transparent: true,
+      opacity: 0.38,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  )
+  const runwayNodes = []
+  for (let i = 0; i < 5; i++) {
+    const nodeGeo = track(new THREE.SphereGeometry(i === 0 ? 0.055 : 0.038, 10, 10))
+    const node = new THREE.Mesh(nodeGeo, i === 0 ? matTeal : runwayCurveMat)
+    node.position.set((i - 2) * 0.72, 0.028, 0.24)
+    runway.add(node)
+    runwayNodes.push(node)
+  }
+
+  const runwayPacketGeo = track(new THREE.BoxGeometry(0.07, 0.018, 0.07))
+  const runwayPackets = []
+  for (let i = 0; i < 11; i++) {
+    const packet = new THREE.Mesh(runwayPacketGeo, i % 3 === 0 ? matTeal : matSilver)
+    packet.position.set(((i * 1.77) % 5.4) - 2.7, 0.035, -2.2 + (i % 4) * 0.42)
+    runway.add(packet)
+    runwayPackets.push(packet)
+  }
+
+  const runwayStartGeo = track(new THREE.CapsuleGeometry(0.018, 0.48, 4, 8))
+  const runwayStart = new THREE.Mesh(runwayStartGeo, runwayCurveMat)
+  runwayStart.rotation.z = Math.PI / 2
+  runwayStart.position.set(-2.9, 0.04, 0.24)
+  runway.add(runwayStart)
+
   // Async shader compilation so startup never stalls main UI paint
   if (typeof renderer.compileAsync === 'function') {
     try {
@@ -733,6 +779,26 @@ export async function buildDeveloperScene(canvas) {
       particles.rotation.y = timeSec * 0.08
       orbitRing1.rotation.z = timeSec * 0.18
       orbitRing2.rotation.z = -timeSec * 0.12
+
+      runway.position.y = -2.18 + Math.sin(timeSec * 0.7) * 0.025
+      runwayGrid.position.z = ((timeSec * 0.16) % 0.4)
+      runwayNodes.forEach((node, i) => {
+        const active = i <= Math.round(scroll * 4)
+        node.scale.setScalar(active ? 1.12 : 0.72)
+        node.material.opacity = active ? 0.95 : 0.28
+      })
+      runwayPackets.forEach((packet, i) => {
+        packet.position.z = -2.2 + ((timeSec * (0.42 + i * 0.018) + i * 0.83) % 4.2)
+        packet.position.x += Math.sin(timeSec * 0.8 + i) * 0.0008
+      })
+      runwayStart.scale.x = 0.75 + scroll * 3.8
+    } else {
+      runwayNodes.forEach((node, i) => {
+        const active = i <= Math.round(scroll * 4)
+        node.scale.setScalar(active ? 1.12 : 0.72)
+        node.material.opacity = active ? 0.95 : 0.28
+      })
+      runwayStart.scale.x = 0.75 + scroll * 3.8
     }
 
     // Offset satellites clearly outside the central IDE code area without clipping viewport edges

@@ -11,6 +11,7 @@ const SECTIONS = [
 export default function ScrollProgress() {
   const topBarRef = useRef(null)
   const [active, setActive] = useState('home')
+  const activeItem = SECTIONS.find((item) => item.id === active) || SECTIONS[0]
 
   useEffect(() => {
     let maxScroll = 1
@@ -114,6 +115,29 @@ export default function ScrollProgress() {
           )
         })}
       </nav>
+
+      <div
+        className="hidden lg:flex fixed left-6 bottom-5 z-40 items-center gap-3 px-3 py-2 rounded-full border backdrop-blur-md"
+        style={{
+          backgroundColor: 'rgba(16, 17, 20, 0.72)',
+          borderColor: 'rgba(255, 255, 255, 0.1)',
+        }}
+        aria-live="polite"
+      >
+        <span
+          aria-hidden="true"
+          className="w-1.5 h-1.5 rounded-full"
+          style={{
+            backgroundColor: 'var(--accent)',
+            boxShadow: '0 0 12px rgba(45, 212, 191, 0.8)',
+          }}
+        />
+        <span
+          className="font-mono-tabular text-[10px] text-[#FFFFFF]"
+        >
+          {activeItem.code} / {activeItem.label.toUpperCase()}
+        </span>
+      </div>
     </>
   )
 }

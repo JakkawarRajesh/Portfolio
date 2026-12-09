@@ -46,14 +46,35 @@ export default function Navbar() {
       >
         <a
           href="#home"
-          className="inline-flex items-center gap-2.5 text-[15px] font-medium tracking-[-0.01em] text-[#FFFFFF] hover:text-[#2DD4BF] transition-colors duration-150 py-1"
+          className="group inline-flex items-center gap-3 text-[#FFFFFF] py-1"
         >
           <span
             aria-hidden="true"
-            className="w-2 h-2 rounded-full shrink-0"
-            style={{ backgroundColor: 'var(--accent)' }}
-          />
-          <span>Full Stack Web Developer</span>
+            className="relative w-9 h-9 rounded-full border flex items-center justify-center font-mono-tabular text-[11px] font-semibold transition-[border-color,transform] duration-200 group-hover:rotate-6"
+            style={{
+              borderColor: 'rgba(45, 212, 191, 0.58)',
+              color: 'var(--accent)',
+              backgroundColor: 'rgba(45, 212, 191, 0.08)',
+            }}
+          >
+            JR
+            <span
+              className="absolute -right-0.5 -bottom-0.5 w-2 h-2 rounded-full border-2"
+              style={{
+                backgroundColor: 'var(--accent)',
+                borderColor: 'var(--bg-page)',
+                boxShadow: '0 0 10px rgba(45, 212, 191, 0.7)',
+              }}
+            />
+          </span>
+          <span className="hidden sm:block">
+            <span className="block text-[13px] font-semibold tracking-[-0.01em] group-hover:text-[#2DD4BF] transition-colors duration-150">
+              J Rajesh
+            </span>
+            <span className="block font-mono-tabular text-[9px] tracking-[0.12em] text-[#9CA3AF] mt-0.5">
+              HYD / INDIA
+            </span>
+          </span>
         </a>
 
         <ul className="hidden md:flex items-center gap-8">
@@ -70,17 +91,23 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:flex items-center">
-          <a
-            href="#contact"
-            className="h-9 px-4 inline-flex items-center justify-center rounded-[8px] text-[14px] font-semibold text-[#101114] bg-[#FFFFFF] hover:bg-[#2DD4BF] active:scale-[0.98] transition-[background-color,transform] duration-150"
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('open-booking'))}
+            className="h-10 px-4 inline-flex items-center justify-center gap-2 rounded-[8px] text-[13px] font-semibold text-[#101114] bg-[#2DD4BF] hover:bg-[#5EEAD4] active:scale-[0.98] transition-[background-color,transform] duration-150"
+            aria-label="Schedule a project discovery call"
           >
-            Get in touch
-          </a>
+            <span>Book a call</span>
+          </button>
         </div>
 
         <button
           type="button"
-          className="md:hidden w-9 h-9 inline-flex items-center justify-center rounded-[8px] text-[#FFFFFF] surface-raised cursor-pointer"
+          className="md:hidden relative w-10 h-10 inline-flex items-center justify-center rounded-full text-[#FFFFFF] border cursor-pointer"
+          style={{
+            borderColor: open ? 'rgba(45, 212, 191, 0.68)' : 'rgba(255, 255, 255, 0.11)',
+            backgroundColor: 'rgba(16, 17, 20, 0.82)',
+          }}
           aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={open}
           onClick={() => setOpen((prev) => !prev)}
@@ -107,13 +134,16 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
-          <a
-            href="#contact"
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false)
+              window.dispatchEvent(new Event('open-booking'))
+            }}
             className="mt-2 h-10 px-4 inline-flex items-center justify-center rounded-[8px] text-[14px] font-semibold text-[#101114] bg-[#FFFFFF] hover:bg-[#2DD4BF] transition-colors duration-150"
-            onClick={() => setOpen(false)}
           >
-            Get in touch
-          </a>
+            Schedule a 30-min call
+          </button>
         </div>
       )}
     </header>

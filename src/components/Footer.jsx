@@ -18,6 +18,7 @@ export default function Footer() {
           <span>Designed &amp; Built by</span>
           <span className="signature-wrap" aria-label="J Rajesh">
             <span className="signature-text">J Rajesh</span>
+            <span className="signature-pen" aria-hidden="true" />
             <svg
               className="signature-flourish"
               viewBox="0 0 260 40"

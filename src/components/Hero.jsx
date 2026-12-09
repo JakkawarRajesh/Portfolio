@@ -57,15 +57,6 @@ export default function Hero() {
       {/* Minimal Awwwards-style copy column occupying center-left (< 50% viewport width) so the right 3D scene never collides */}
       <div className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-8 pt-6 md:pt-0 bg-gradient-to-b from-[#101114]/92 via-[#101114]/88 to-transparent md:bg-none">
         <div className="md:ml-[23%] lg:ml-[21%] max-w-[390px]">
-          <div className="inline-flex items-center gap-2 text-[13px] text-[#9CA3AF] mb-4">
-            <span
-              className="w-2 h-2 rounded-full shrink-0"
-              style={{ backgroundColor: 'var(--accent)' }}
-              aria-hidden="true"
-            />
-            <span>Hyderabad, India · Open to roles</span>
-          </div>
-
           <h1 className="text-[46px] sm:text-[56px] md:text-[64px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#FFFFFF]">
             J <span style={{ color: 'var(--accent)' }}>Rajesh</span>
           </h1>
@@ -84,6 +75,26 @@ export default function Hero() {
             <span className="text-[#FFFFFF] font-medium">Brewcode Technologies</span>.
           </p>
 
+          <div className="grid grid-cols-3 gap-2 mb-7 max-w-[390px]" aria-label="Career highlights">
+            {[
+              ['03+', 'Years shipping'],
+              ['05+', 'Platforms built'],
+              ['18', 'States covered'],
+            ].map(([value, label]) => (
+              <div
+                key={label}
+                className="rounded-[9px] border px-3 py-2.5"
+                style={{
+                  borderColor: 'var(--border-hairline)',
+                  backgroundColor: 'rgba(16, 17, 20, 0.68)',
+                }}
+              >
+                <p className="text-[18px] font-semibold leading-none text-[#FFFFFF]">{value}</p>
+                <p className="mt-1.5 text-[10px] leading-tight text-[#9CA3AF]">{label}</p>
+              </div>
+            ))}
+          </div>
+
           <div className="flex flex-wrap items-center gap-3 mb-7">
             <a
               href="#projects"
@@ -91,12 +102,6 @@ export default function Hero() {
             >
               <span>View my work</span>
               <ArrowDownRight size={16} strokeWidth={1.75} aria-hidden="true" />
-            </a>
-            <a
-              href="#contact"
-              className="h-11 px-6 inline-flex items-center justify-center rounded-[8px] text-[14px] font-medium text-[#FFFFFF] surface-raised hover:border-[rgba(45,212,191,0.5)] active:scale-[0.98] transition-[border-color,transform] duration-150"
-            >
-              Get in touch
             </a>
           </div>
 

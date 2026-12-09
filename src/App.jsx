@@ -10,17 +10,38 @@ import Projects from './components/Projects'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import BookingModal from './components/BookingModal'
 
 export default function App() {
   useEffect(() => {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (motionQuery.matches) return undefined
+    const finePointerQuery = window.matchMedia('(pointer: fine)')
+    let frame = 0
+
+    const onPointerMove = (event) => {
+      if (motionQuery.matches || !finePointerQuery.matches) return
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        document.documentElement.style.setProperty('--cursor-x', `${event.clientX}px`)
+        document.documentElement.style.setProperty('--cursor-y', `${event.clientY}px`)
+      })
+    }
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    if (motionQuery.matches) {
+      return () => window.removeEventListener('pointermove', onPointerMove)
+    }
 
     const lenis = new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     })
+
+    const onBookingOpened = () => lenis.stop()
+    const onBookingClosed = () => lenis.start()
+    window.addEventListener('booking-opened', onBookingOpened)
+    window.addEventListener('booking-closed', onBookingClosed)
 
     let rafId = 0
     const raf = (time) => {
@@ -43,8 +64,12 @@ export default function App() {
     document.addEventListener('click', onAnchorClick)
 
     return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('pointermove', onPointerMove)
       cancelAnimationFrame(rafId)
       document.removeEventListener('click', onAnchorClick)
+      window.removeEventListener('booking-opened', onBookingOpened)
+      window.removeEventListener('booking-closed', onBookingClosed)
       lenis.destroy()
     }
   }, [])
@@ -57,6 +82,8 @@ export default function App() {
       >
         Skip to main content
       </a>
+      <div className="cursor-aura" aria-hidden="true" />
+      <div className="cursor-precision" aria-hidden="true" />
       <Scene3D />
       <ScrollProgress />
       <Navbar />
@@ -68,6 +95,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <BookingModal />
     </>
   )
 }
