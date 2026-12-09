@@ -1,67 +1,121 @@
 import { useState, useEffect } from 'react'
-import { HiMenu, HiX } from 'react-icons/hi'
+import { Menu, X } from 'lucide-react'
 
-const links = ['Home', 'Experience', 'Projects', 'Skills', 'Contact']
+const links = [
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Contact', href: '#contact' },
+]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
+    const onScroll = () => {
+      const next = window.scrollY > 24
+      setScrolled((prev) => (prev === next ? prev : next))
+    }
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [])
 
   return (
-    <nav
-      className="fixed top-0 w-full z-50 transition-all duration-300"
-      style={{ background: scrolled ? 'rgba(28,28,28,0.95)' : 'transparent', backdropFilter: scrolled ? 'blur(10px)' : 'none', borderBottom: scrolled ? '1px solid #2B2B2B' : 'none' }}
+    <header
+      className="fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,box-shadow] duration-200"
+      style={{
+        backgroundColor: scrolled ? 'rgba(16, 17, 20, 0.96)' : 'transparent',
+        borderBottom: scrolled
+          ? '1px solid rgba(255, 255, 255, 0.1)'
+          : '1px solid transparent',
+        boxShadow: scrolled ? '0 10px 30px -15px rgba(0, 0, 0, 0.65)' : 'none',
+      }}
     >
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between relative">
-        <a href="#home" className="brand-title">
-          Full Stack Web Developer
+      <nav
+        aria-label="Primary navigation"
+        className="max-w-6xl mx-auto h-16 px-6 md:px-8 flex items-center justify-between"
+      >
+        <a
+          href="#home"
+          className="inline-flex items-center gap-2.5 text-[15px] font-medium tracking-[-0.01em] text-[#FFFFFF] hover:text-[#2DD4BF] transition-colors duration-150 py-1"
+        >
+          <span
+            aria-hidden="true"
+            className="w-2 h-2 rounded-full shrink-0"
+            style={{ backgroundColor: 'var(--accent)' }}
+          />
+          <span>Full Stack Web Developer</span>
         </a>
 
-        {/* Desktop */}
-        <ul className="hidden md:flex gap-8 absolute left-1/2 -translate-x-1/2">
-          {links.map(l => (
-            <li key={l}>
+        <ul className="hidden md:flex items-center gap-8">
+          {links.map((item) => (
+            <li key={item.href}>
               <a
-                href={`#${l.toLowerCase()}`}
-                className="text-sm font-medium transition-colors duration-200 hover:text-teal-400"
-                style={{ color: '#9CA3AF' }}
-                onMouseEnter={e => e.currentTarget.style.color = '#FFFFFF'}
-                onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}
+                href={item.href}
+                className="text-[14px] font-normal text-[#D1D5DB] hover:text-[#2DD4BF] transition-colors duration-150 py-1"
               >
-                {l}
+                {item.label}
               </a>
             </li>
           ))}
         </ul>
 
-        {/* Mobile toggle */}
-        <button className="md:hidden text-2xl" style={{ color: '#FFFFFF' }} onClick={() => setOpen(!open)}>
-          {open ? <HiX /> : <HiMenu />}
-        </button>
-      </div>
+        <div className="hidden md:flex items-center">
+          <a
+            href="#contact"
+            className="h-9 px-4 inline-flex items-center justify-center rounded-[8px] text-[14px] font-semibold text-[#101114] bg-[#FFFFFF] hover:bg-[#2DD4BF] active:scale-[0.98] transition-[background-color,transform] duration-150"
+          >
+            Get in touch
+          </a>
+        </div>
 
-      {/* Mobile menu */}
+        <button
+          type="button"
+          className="md:hidden w-9 h-9 inline-flex items-center justify-center rounded-[8px] text-[#FFFFFF] surface-raised cursor-pointer"
+          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={open}
+          onClick={() => setOpen((prev) => !prev)}
+        >
+          {open ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
+        </button>
+      </nav>
+
       {open && (
-        <div className="md:hidden px-6 pb-4 flex flex-col gap-4" style={{ background: 'rgba(28,28,28,0.98)' }}>
-          {links.map(l => (
+        <div
+          className="md:hidden px-6 pb-5 pt-2 flex flex-col gap-1 border-b"
+          style={{
+            backgroundColor: 'rgba(16, 17, 20, 0.98)',
+            borderColor: 'rgba(255, 255, 255, 0.1)',
+          }}
+        >
+          {links.map((item) => (
             <a
-              key={l}
-              href={`#${l.toLowerCase()}`}
-              className="text-sm font-medium py-2"
-              style={{ color: '#9CA3AF', borderBottom: '1px solid #2B2B2B' }}
+              key={item.href}
+              href={item.href}
+              className="h-10 px-2 flex items-center text-[15px] text-[#D1D5DB] hover:text-[#2DD4BF] rounded-[8px] transition-colors duration-150"
               onClick={() => setOpen(false)}
             >
-              {l}
+              {item.label}
             </a>
           ))}
+          <a
+            href="#contact"
+            className="mt-2 h-10 px-4 inline-flex items-center justify-center rounded-[8px] text-[14px] font-semibold text-[#101114] bg-[#FFFFFF] hover:bg-[#2DD4BF] transition-colors duration-150"
+            onClick={() => setOpen(false)}
+          >
+            Get in touch
+          </a>
         </div>
       )}
-    </nav>
+    </header>
   )
 }

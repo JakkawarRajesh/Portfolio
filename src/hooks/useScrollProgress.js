@@ -1,37 +1,49 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
+// Caches element metrics on resize so scroll listener executes zero DOM layout reads
 export default function useScrollProgress() {
-  const ref = useRef(null)
-  const [progress, setProgress] = useState(0)
+  const containerRef = useRef(null)
+  const barRef = useRef(null)
 
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
+    const el = containerRef.current
+    if (!el) return undefined
 
-    let raf = 0
-    const compute = () => {
+    let startScroll = 0
+    let span = 1
+
+    const measure = () => {
       const rect = el.getBoundingClientRect()
       const vh = window.innerHeight
-      const start = vh * 0.85
-      const end = vh * 0.35
-      const total = rect.height + (start - end)
-      const traveled = start - rect.top
-      const p = Math.max(0, Math.min(1, traveled / total))
-      setProgress(p)
+      const elTop = rect.top + window.scrollY
+      startScroll = elTop - vh * 0.8
+      span = Math.max(1, rect.height + vh * 0.5)
     }
-    const onScroll = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(compute)
+
+    const updateBar = () => {
+      const bar = barRef.current
+      if (!bar) return
+      const p = Math.max(0, Math.min(1, (window.scrollY - startScroll) / span))
+      bar.style.transform = `scaleY(${p.toFixed(4)})`
     }
-    compute()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
+
+    measure()
+    updateBar()
+
+    const ro = new ResizeObserver(() => {
+      measure()
+      updateBar()
+    })
+    ro.observe(el)
+
+    window.addEventListener('scroll', updateBar, { passive: true })
+    window.addEventListener('resize', measure, { passive: true })
     return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      ro.disconnect()
+      window.removeEventListener('scroll', updateBar)
+      window.removeEventListener('resize', measure)
     }
   }, [])
 
-  return [ref, progress]
+  return [containerRef, barRef]
 }

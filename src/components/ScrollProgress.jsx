@@ -1,142 +1,113 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const SECTIONS = [
-  { id: 'home', label: 'Home' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'home', code: '01', label: 'Intro' },
+  { id: 'experience', code: '02', label: 'Experience' },
+  { id: 'projects', code: '03', label: 'Projects' },
+  { id: 'skills', code: '04', label: 'Skills' },
+  { id: 'contact', code: '05', label: 'Contact' },
 ]
 
 export default function ScrollProgress() {
-  const [progress, setProgress] = useState(0)
+  const topBarRef = useRef(null)
   const [active, setActive] = useState('home')
 
   useEffect(() => {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      setProgress(max > 0 ? (window.scrollY / max) * 100 : 0)
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    let maxScroll = 1
+    let vh = window.innerHeight
+    let sectionOffsets = SECTIONS.map((s) => ({ id: s.id, top: 0 }))
 
-  useEffect(() => {
-    const observers = SECTIONS.map(({ id }) => {
-      const el = document.getElementById(id)
-      if (!el) return null
-      const ob = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActive(id) },
-        { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
-      )
-      ob.observe(el)
-      return ob
+    const measure = () => {
+      vh = window.innerHeight
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - vh)
+      const sy = window.scrollY
+      sectionOffsets = SECTIONS.map(({ id }) => {
+        const el = document.getElementById(id)
+        return { id, top: el ? el.getBoundingClientRect().top + sy : 0 }
+      })
+    }
+
+    const onScroll = () => {
+      const scrollY = window.scrollY
+      const p = Math.max(0, Math.min(1, scrollY / maxScroll))
+
+      if (topBarRef.current) {
+        topBarRef.current.style.transform = `scaleX(${p.toFixed(4)})`
+      }
+
+      if (maxScroll > 1 && scrollY >= maxScroll - 32) {
+        setActive((prev) => (prev === 'contact' ? prev : 'contact'))
+        return
+      }
+
+      const threshold = scrollY + vh * 0.36
+      let currentId = sectionOffsets[0].id
+      for (const item of sectionOffsets) {
+        if (item.top <= threshold) {
+          currentId = item.id
+        }
+      }
+      setActive((prev) => (prev === currentId ? prev : currentId))
+    }
+
+    measure()
+    onScroll()
+
+    const ro = new ResizeObserver(() => {
+      measure()
+      onScroll()
     })
-    return () => observers.forEach(ob => ob && ob.disconnect())
+    ro.observe(document.body)
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', measure, { passive: true })
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', measure)
+    }
   }, [])
 
   return (
     <>
-      {/* Top horizontal progress line */}
       <div
+        ref={topBarRef}
         aria-hidden="true"
+        className="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none origin-left"
         style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          height: '2px',
-          width: `${progress}%`,
-          background: 'linear-gradient(90deg, #E5E7EB 0%, #FFFFFF 100%)',
-          zIndex: 100,
-          transition: 'width 0.1s linear',
-          boxShadow: '0 0 10px rgba(255,255,255,0.4)',
+          backgroundColor: 'var(--accent)',
+          transform: 'scaleX(0)',
         }}
       />
 
-      {/* Right side section markers */}
       <nav
-        aria-label="Section navigation"
-        className="hidden md:flex"
-        style={{
-          position: 'fixed',
-          right: '24px',
-          top: '50%',
-          transform: 'translateY(-50%)',
-          flexDirection: 'column',
-          gap: '20px',
-          zIndex: 90,
-          alignItems: 'flex-end',
-        }}
+        aria-label="Section index"
+        className="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-4"
       >
-        {/* Vertical trail line */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            right: '5px',
-            top: '-12px',
-            bottom: '-12px',
-            width: '1px',
-            background: 'rgba(75, 85, 99, 0.4)',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            right: '5px',
-            top: '-12px',
-            height: `${progress}%`,
-            width: '1px',
-            background: 'linear-gradient(to bottom, transparent, #FFFFFF)',
-            transition: 'height 0.15s linear',
-          }}
-        />
-
-        {SECTIONS.map(({ id, label }) => {
+        {SECTIONS.map(({ id, code, label }) => {
           const isActive = active === id
           return (
             <a
               key={id}
               href={`#${id}`}
               aria-label={`Jump to ${label}`}
-              className="scroll-dot-wrap"
-              style={{
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                textDecoration: 'none',
-              }}
+              className="group flex items-center gap-3 py-1 text-right"
             >
               <span
-                className="scroll-dot-label"
-                style={{
-                  fontSize: '11px',
-                  letterSpacing: '0.15em',
-                  textTransform: 'uppercase',
-                  color: isActive ? '#FFFFFF' : '#6B7280',
-                  opacity: isActive ? 1 : 0,
-                  transform: isActive ? 'translateX(0)' : 'translateX(8px)',
-                  transition: 'opacity 0.3s, transform 0.3s, color 0.3s',
-                  pointerEvents: 'none',
-                  fontWeight: 500,
-                }}
+                className="font-mono-tabular text-[12px] transition-colors duration-150"
+                style={{ color: isActive ? 'var(--text-primary)' : 'var(--text-muted)' }}
               >
-                {label}
+                <span className="hidden 2xl:inline mr-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+                  {label}
+                </span>
+                {code}
               </span>
               <span
                 aria-hidden="true"
+                className="block h-[2px] transition-[width,background-color] duration-200"
                 style={{
-                  width: isActive ? '12px' : '8px',
-                  height: isActive ? '12px' : '8px',
-                  borderRadius: '50%',
-                  background: isActive ? '#FFFFFF' : 'transparent',
-                  border: isActive ? '1px solid #FFFFFF' : '1px solid #6B7280',
-                  boxShadow: isActive ? '0 0 12px rgba(255,255,255,0.6)' : 'none',
-                  transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
-                  zIndex: 1,
+                  width: isActive ? '22px' : '10px',
+                  backgroundColor: isActive ? 'var(--accent)' : 'rgba(156, 163, 175, 0.28)',
                 }}
               />
             </a>

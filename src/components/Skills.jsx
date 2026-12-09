@@ -1,4 +1,4 @@
-import useAnim from '../hooks/useAnim'
+import { ArrowUpRight } from 'lucide-react'
 import {
   SiJavascript, SiTypescript, SiPython, SiGraphql,
   SiReact, SiNextdotjs, SiRedux, SiTailwindcss, SiMui,
@@ -8,86 +8,107 @@ import {
   SiFirebase, SiHackerrank,
 } from 'react-icons/si'
 import { FaHtml5, FaCss3Alt, FaAws, FaMedal } from 'react-icons/fa'
+import useAnim from '../hooks/useAnim'
+import TiltCard from './TiltCard'
 
 const categories = [
   {
     label: 'Languages',
     skills: [
-      { name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E' },
-      { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
-      { name: 'Python', icon: SiPython, color: '#3776AB' },
-      { name: 'GraphQL', icon: SiGraphql, color: '#E10098' },
+      { name: 'JavaScript', icon: SiJavascript, accent: true },
+      { name: 'TypeScript', icon: SiTypescript, accent: true },
+      { name: 'Python', icon: SiPython },
+      { name: 'GraphQL', icon: SiGraphql, accent: true },
     ],
   },
   {
     label: 'Frontend',
     skills: [
-      { name: 'HTML5', icon: FaHtml5, color: '#E34F26' },
-      { name: 'CSS3', icon: FaCss3Alt, color: '#1572B6' },
-      { name: 'React.js', icon: SiReact, color: '#61DAFB' },
-      { name: 'Next.js', icon: SiNextdotjs, color: '#E5E7EB' },
-      { name: 'Redux', icon: SiRedux, color: '#764ABC' },
-      { name: 'Tailwind', icon: SiTailwindcss, color: '#06B6D4' },
-      { name: 'Material UI', icon: SiMui, color: '#007FFF' },
+      { name: 'HTML5', icon: FaHtml5 },
+      { name: 'CSS3', icon: FaCss3Alt },
+      { name: 'React.js', icon: SiReact, accent: true },
+      { name: 'Next.js', icon: SiNextdotjs, accent: true },
+      { name: 'Redux', icon: SiRedux },
+      { name: 'Tailwind', icon: SiTailwindcss, accent: true },
+      { name: 'Material UI', icon: SiMui },
     ],
   },
   {
     label: 'Backend',
     skills: [
-      { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
-      { name: 'Express.js', icon: SiExpress, color: '#E5E7EB' },
-      { name: 'JWT Auth', icon: SiJsonwebtokens, color: '#D63AFF' },
+      { name: 'Node.js', icon: SiNodedotjs, accent: true },
+      { name: 'Express.js', icon: SiExpress },
+      { name: 'JWT Auth', icon: SiJsonwebtokens },
     ],
   },
   {
     label: 'Databases',
     skills: [
-      { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
-      { name: 'MySQL', icon: SiMysql, color: '#4479A1' },
+      { name: 'MongoDB', icon: SiMongodb, accent: true },
+      { name: 'MySQL', icon: SiMysql },
     ],
   },
   {
     label: 'Tools & Cloud',
     skills: [
-      { name: 'Git', icon: SiGit, color: '#F05032' },
-      { name: 'GitHub', icon: SiGithub, color: '#E5E7EB' },
-      { name: 'Postman', icon: SiPostman, color: '#FF6C37' },
-      { name: 'Jest', icon: SiJest, color: '#C21325' },
-      { name: 'Cypress', icon: SiCypress, color: '#17202C' },
-      { name: 'AWS', icon: FaAws, color: '#FF9900' },
-      { name: 'Firebase', icon: SiFirebase, color: '#FFCA28' },
+      { name: 'Git', icon: SiGit },
+      { name: 'GitHub', icon: SiGithub },
+      { name: 'Postman', icon: SiPostman },
+      { name: 'Jest', icon: SiJest },
+      { name: 'Cypress', icon: SiCypress },
+      { name: 'AWS', icon: FaAws, accent: true },
+      { name: 'Firebase', icon: SiFirebase },
     ],
   },
 ]
 
-function CategoryRow({ cat, index }) {
+const certifications = [
+  {
+    code: '01',
+    title: 'Python',
+    level: 'Basic',
+    issuer: 'HackerRank',
+    url: 'https://www.hackerrank.com/certificates/iframe/08b47b2a6694',
+  },
+  {
+    code: '02',
+    title: 'JavaScript',
+    level: 'Intermediate',
+    issuer: 'HackerRank',
+    url: 'https://www.hackerrank.com/certificates/iframe/31eb70e7e9ef',
+  },
+  {
+    code: '03',
+    title: 'SQL',
+    level: 'Advanced',
+    issuer: 'HackerRank',
+    url: 'https://www.hackerrank.com/certificates/iframe/8c7e1dc3e95a',
+  },
+]
+
+function CategoryBlock({ cat, idx }) {
   const ref = useAnim()
-  const delays = ['', 'delay-100', 'delay-200', 'delay-300', 'delay-400']
+  const delayCls = idx > 0 ? `anim-delay-${Math.min(idx, 3)}` : ''
+
   return (
-    <div ref={ref} className={`animate-on-scroll fade-left ${delays[index] || ''}`}>
-      <h3 className="text-sm font-semibold uppercase tracking-widest mb-4" style={{ color: '#FFFFFF' }}>
+    <div ref={ref} className={`anim-block anim-fade-left ${delayCls}`}>
+      <h3 className="font-mono-tabular text-[12px] font-medium text-[#2DD4BF] mb-3">
         {cat.label}
       </h3>
-      <div className="flex flex-wrap gap-3">
-        {cat.skills.map(({ name, icon: Icon, color }) => (
-          <div key={name}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg cursor-default skill-card"
-            style={{ background: '#2B2B2B', border: '1px solid #374151' }}
-            onMouseMove={e => {
-              const r = e.currentTarget.getBoundingClientRect()
-              const x = ((e.clientY - r.top) / r.height - 0.5) * 14
-              const y = ((e.clientX - r.left) / r.width - 0.5) * -14
-              e.currentTarget.style.transform = `perspective(500px) rotateX(${x}deg) rotateY(${y}deg) scale(1.08)`
-              e.currentTarget.style.boxShadow = '0 16px 32px rgba(0,0,0,0.4)'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.transform = ''
-              e.currentTarget.style.boxShadow = ''
-            }}
+      <div className="flex flex-wrap gap-2.5">
+        {cat.skills.map(({ name, icon: Icon, accent }) => (
+          <TiltCard
+            key={name}
+            intensity={12}
+            scale={1.05}
+            className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-[10px] surface-raised cursor-default"
           >
-            <Icon style={{ color, fontSize: '1.1rem' }} />
-            <span className="text-sm font-medium" style={{ color: '#E5E7EB' }}>{name}</span>
-          </div>
+            <Icon
+              style={{ color: accent ? '#2DD4BF' : '#D1D5DB', fontSize: '1.1rem' }}
+              aria-hidden="true"
+            />
+            <span className="text-[13px] font-medium text-[#FFFFFF]">{name}</span>
+          </TiltCard>
         ))}
       </div>
     </div>
@@ -97,60 +118,82 @@ function CategoryRow({ cat, index }) {
 export default function Skills() {
   const headRef = useAnim()
   const certRef = useAnim()
+
   return (
-    <section id="skills" className="py-24 px-6" style={{ background: '#1C1C1C' }}>
-      <div className="max-w-5xl mx-auto">
-        <div ref={headRef} className="animate-on-scroll fade-up">
-          <p className="text-sm font-medium tracking-widest uppercase mb-2 text-center" style={{ color: '#FFFFFF' }}>Expertise</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16" style={{ color: '#E5E7EB' }}>Skills & Technologies</h2>
-        </div>
+    <section id="skills" className="py-24 md:py-32 px-6 md:px-8">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="lg:col-span-8">
+          <div ref={headRef} className="anim-block anim-fade-up mb-10">
+            <p className="font-mono-tabular text-[12px] text-[#2DD4BF] mb-2">
+              04 / Expertise
+            </p>
+            <h2 className="text-[32px] md:text-[38px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#FFFFFF] mb-3">
+              Skills & Technologies
+            </h2>
+            <p className="text-[15px] leading-[1.6] text-[#D1D5DB] max-w-xl">
+              Core languages, frontend frameworks, backend services, databases, and cloud tooling used across shipped work
+            </p>
+          </div>
 
-        <div className="space-y-10">
-          {categories.map((cat, i) => (
-            <CategoryRow key={cat.label} cat={cat} index={i} />
-          ))}
-        </div>
-
-        <div ref={certRef} className="animate-on-scroll fade-up mt-16">
-          <p className="text-sm tracking-widest uppercase mb-8" style={{ color: '#6B7280' }}>Certifications</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { title: 'Python', level: 'Basic', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/iframe/08b47b2a6694' },
-              { title: 'JavaScript', level: 'Intermediate', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/iframe/31eb70e7e9ef' },
-              { title: 'SQL', level: 'Advanced', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/iframe/8c7e1dc3e95a' },
-            ].map(cert => (
-              <a
-                key={cert.title}
-                href={cert.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`View ${cert.title} certificate on HackerRank`}
-                className="flex items-center gap-5 py-5 px-4 rounded-lg group transition-all duration-300 hover:-translate-y-1"
-                style={{ borderBottom: '1px solid #2B2B2B', background: 'transparent' }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.background = '#2B2B2B'
-                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,234,100,0.08)'
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.background = 'transparent'
-                  e.currentTarget.style.boxShadow = 'none'
-                }}
-              >
-                <div className="relative">
-                  <SiHackerrank style={{ color: '#00EA64', fontSize: '2rem' }} />
-                  <FaMedal style={{ color: '#FFD700', fontSize: '0.85rem', position: 'absolute', bottom: '-4px', right: '-4px' }} />
-                </div>
-                <div className="flex-1">
-                  <p className="text-base font-semibold flex items-center gap-1" style={{ color: '#E5E7EB' }}>
-                    {cert.title}
-                    <span className="text-xs opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: '#9CA3AF' }}>↗</span>
-                  </p>
-                  <p className="text-sm" style={{ color: '#6B7280' }}>{cert.level} · {cert.issuer}</p>
-                </div>
-              </a>
+          <div className="surface-card rounded-[16px] p-6 space-y-7">
+            {categories.map((cat, idx) => (
+              <CategoryBlock key={cat.label} cat={cat} idx={idx} />
             ))}
           </div>
+
+          <div ref={certRef} className="anim-block anim-fade-up mt-10">
+            <p className="font-mono-tabular text-[12px] text-[#9CA3AF] mb-4">
+              Verified Certifications
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {certifications.map((cert) => (
+                <a
+                  key={cert.title}
+                  href={cert.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View ${cert.title} (${cert.level}) certificate on ${cert.issuer}`}
+                  className="block group"
+                >
+                  <TiltCard intensity={8} scale={1.02} className="surface-card rounded-[14px] p-4 h-full flex flex-col justify-between gap-4">
+                    <div className="flex items-center justify-between">
+                      <div className="relative inline-flex items-center">
+                        <SiHackerrank style={{ color: '#00EA64', fontSize: '1.75rem' }} aria-hidden="true" />
+                        <FaMedal
+                          style={{
+                            color: '#FBBF24',
+                            fontSize: '0.8rem',
+                            position: 'absolute',
+                            bottom: '-3px',
+                            right: '-6px',
+                          }}
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <ArrowUpRight
+                        size={16}
+                        strokeWidth={1.75}
+                        className="text-[#9CA3AF] group-hover:text-[#2DD4BF] transition-colors duration-150"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div>
+                      <p className="text-[15px] font-semibold text-[#FFFFFF]">
+                        {cert.title}
+                      </p>
+                      <p className="text-[13px] text-[#9CA3AF] mt-0.5">
+                        {cert.level} · {cert.issuer}
+                      </p>
+                    </div>
+                  </TiltCard>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
+
+        {/* Right 4 cols kept open for the 3D Isometric Laptop + Database Stack */}
+        <div className="hidden lg:block lg:col-span-4" aria-hidden="true" />
       </div>
     </section>
   )

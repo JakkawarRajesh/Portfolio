@@ -1,22 +1,31 @@
+import { ArrowUpRight } from 'lucide-react'
 import useAnim from '../hooks/useAnim'
 import useScrollProgress from '../hooks/useScrollProgress'
+import TiltCard from './TiltCard'
+
+const stackLayers = [
+  { index: '01', name: 'Frontend UI', detail: 'React.js, Next.js, Tailwind CSS' },
+  { index: '02', name: 'Realtime Core', detail: 'Socket.io, Redux state sync' },
+  { index: '03', name: 'Commerce & API', detail: 'GraphQL, Adyen, Express.js' },
+  { index: '04', name: 'Database & Cloud', detail: 'MongoDB, MySQL, AWS' },
+]
 
 const experiences = [
   {
     role: 'Senior Software Engineer',
     company: 'Brewcode Technologies Pvt Ltd',
     location: 'Hyderabad',
-    period: 'July 2023 – Present',
+    period: 'Jul 2023 – Present',
     points: [
-      'Lead frontend development using React.js and Next.js for scalable applications',
-      'Own critical modules such as checkout, payment flows, and user experience improvements',
-      'Collaborate with backend, product, and design teams for end-to-end delivery',
+      'Lead frontend architecture using React.js and Next.js for scalable web applications',
+      'Own critical checkout, payment gateway integration, and conversion flows',
+      'Collaborate across backend, product, and design teams for end-to-end delivery',
     ],
     projects: [
       {
         name: 'RH.com',
         url: 'https://rh.com',
-        desc: 'Luxury E-commerce Platform — Maintained checkout flow and integrated Adyen payment gateway.',
+        desc: 'Luxury e-commerce platform — maintained checkout flow and integrated Adyen payment gateway.',
         stack: ['React.js', 'GraphQL', 'Material UI', 'Adyen'],
       },
       {
@@ -31,11 +40,11 @@ const experiences = [
     role: 'Frontend Developer',
     company: 'Pericius Technologies',
     location: '',
-    period: 'May 2023 – June 2023',
+    period: 'May 2023 – Jun 2023',
     points: [
-      'Developed responsive and user-friendly web interfaces',
-      'Converted UI/UX designs into pixel-perfect, high-performance web pages',
-      'Integrated frontend applications with backend APIs for dynamic content',
+      'Built responsive web interfaces across desktop and mobile breakpoints',
+      'Translated UI/UX designs into pixel-accurate, high-performance web pages',
+      'Connected frontend views with backend REST APIs for dynamic content',
     ],
     projects: [
       {
@@ -48,99 +57,152 @@ const experiences = [
   },
 ]
 
-function ExperienceCard({ exp, i }) {
+function ExperienceCard({ exp, index }) {
   const ref = useAnim()
-  const isLeft = i % 2 === 0
-  return (
-    <div ref={ref} className={`animate-on-scroll ${isLeft ? 'fade-left' : 'fade-right'} relative flex flex-col md:flex-row gap-8 mb-16 ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
-      {/* Timeline dot */}
-      <div className="timeline-dot absolute left-0 md:left-1/2 w-4 h-4 rounded-full top-1 z-20" />
-      {/* Horizontal connector — draws from timeline to the card */}
-      <div className={`timeline-connector hidden md:block absolute top-3 z-10 ${isLeft ? 'timeline-connector-left' : 'timeline-connector-right'}`} />
 
-      <div className={`md:w-1/2 pl-8 md:pl-0 ${isLeft ? 'md:pr-12' : 'md:pl-12'}`}>
-        <div className="rounded-xl p-6" style={{ background: '#2B2B2B', border: '1px solid #374151' }}>
-          <div className="flex items-start justify-between flex-wrap gap-2 mb-3">
-            <div>
-              <h3 className="text-lg font-bold" style={{ color: '#E5E7EB' }}>{exp.role}</h3>
-              <p className="text-sm font-medium" style={{ color: '#FFFFFF' }}>{exp.company}{exp.location && `, ${exp.location}`}</p>
-            </div>
-            <span className="text-xs px-3 py-1 rounded-full" style={{ background: '#1C1C1C', color: '#9CA3AF' }}>{exp.period}</span>
+  return (
+    <article
+      ref={ref}
+      className={`anim-block anim-fade-up ${index === 1 ? 'anim-delay-1' : ''} relative pl-8`}
+    >
+      <span
+        aria-hidden="true"
+        className="timeline-node absolute left-0 top-5 w-3 h-3 -translate-x-1/2 rounded-full z-10"
+      />
+      <span
+        aria-hidden="true"
+        className="timeline-connector hidden sm:block absolute left-1.5 top-[25px] z-0"
+      />
+
+      <TiltCard intensity={3.5} scale={1.008} className="surface-card rounded-[16px] p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <h3 className="text-[19px] font-semibold text-[#FFFFFF] leading-snug">
+              {exp.role}
+            </h3>
+            <p className="text-[14px] text-[#2DD4BF] font-medium mt-1">
+              {exp.company}
+              {exp.location ? `, ${exp.location}` : ''}
+            </p>
           </div>
-          <ul className="mb-4 space-y-1">
-            {exp.points.map((p, j) => (
-              <li key={j} className="text-sm flex gap-2" style={{ color: '#9CA3AF' }}>
-                <span style={{ color: '#FFFFFF' }}>▸</span> {p}
-              </li>
-            ))}
-          </ul>
-          <div className="space-y-3">
-            {exp.projects.map((proj, j) => (
-              <div key={j} className="rounded-lg p-3" style={{ background: '#1C1C1C' }}>
-                <a href={proj.url} target="_blank" rel="noreferrer"
-                  className="text-sm font-semibold hover:underline" style={{ color: '#FFFFFF' }}>
-                  {proj.name} ↗
-                </a>
-                <p className="text-xs mt-1 mb-2" style={{ color: '#6B7280' }}>{proj.desc}</p>
-                <div className="flex flex-wrap gap-1">
-                  {proj.stack.map(s => (
-                    <span key={s} className="text-xs px-2 py-0.5 rounded" style={{ background: '#2B2B2B', color: '#FFFFFF' }}>{s}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+          <span className="font-mono-tabular text-[12px] px-3 py-1 rounded-full surface-raised text-[#D1D5DB]">
+            {exp.period}
+          </span>
         </div>
-      </div>
-      <div className="hidden md:block md:w-1/2" />
-    </div>
+
+        <ul className="space-y-2 mb-6">
+          {exp.points.map((point) => (
+            <li key={point} className="flex items-start gap-3 text-[14px] leading-[1.6] text-[#D1D5DB]">
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] mt-2 shrink-0"
+              />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="grid grid-cols-1 gap-3">
+          {exp.projects.map((proj) => (
+            <div key={proj.name} className="surface-raised rounded-[10px] p-4">
+              <div className="flex items-center justify-between gap-2">
+                <a
+                  href={proj.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#FFFFFF] hover:text-[#2DD4BF] transition-colors duration-150"
+                >
+                  <span>{proj.name}</span>
+                  <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </div>
+              <p className="text-[13px] leading-[1.5] text-[#9CA3AF] mt-1.5 mb-3">
+                {proj.desc}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {proj.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="font-mono-tabular text-[11px] px-2.5 py-0.5 rounded-[5px] border"
+                    style={{
+                      backgroundColor: 'var(--bg-page)',
+                      borderColor: 'var(--border-hairline)',
+                      color: 'var(--text-secondary)',
+                    }}
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </TiltCard>
+    </article>
   )
 }
 
 export default function Experience() {
   const headRef = useAnim()
-  const [timelineRef, progress] = useScrollProgress()
+  const [timelineRef, timelineBarRef] = useScrollProgress()
 
   return (
-    <section id="experience" className="py-24 px-6" style={{ background: '#1C1C1C' }}>
-      <div className="max-w-4xl mx-auto">
-        <div ref={headRef} className="animate-on-scroll fade-up">
-          <p className="text-sm font-medium tracking-widest uppercase mb-2 text-center" style={{ color: '#FFFFFF' }}>Career</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16" style={{ color: '#E5E7EB' }}>Work Experience</h2>
+    <section id="experience" className="py-24 md:py-32 px-6 md:px-8">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        {/* Left stage reserved for the expanding 3D Full-Stack Workstation */}
+        <div className="hidden lg:flex lg:col-span-5 lg:sticky lg:top-24 min-h-[600px] flex-col justify-end pointer-events-none">
+          <div className="surface-card rounded-[14px] p-4 space-y-2.5 max-w-[330px]">
+            <p className="font-mono-tabular text-[12px] text-[#2DD4BF] mb-1">
+              Full-stack architecture nodes
+            </p>
+            {stackLayers.map((layer) => (
+              <div key={layer.index} className="flex items-baseline justify-between gap-3 text-[12px]">
+                <span className="text-[#FFFFFF] shrink-0 font-medium">
+                  <span className="font-mono-tabular text-[#2DD4BF] mr-2">{layer.index}</span>
+                  {layer.name}
+                </span>
+                <span className="text-[#9CA3AF] text-right truncate">{layer.detail}</span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div ref={timelineRef} className="relative">
-          {/* Base gray timeline line */}
-          <div
-            className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px"
-            style={{ background: '#2B2B2B', transform: 'translateX(-50%)' }}
-          />
-          {/* Scroll-linked white fill */}
-          <div
-            className="absolute left-0 md:left-1/2 top-0 w-px pointer-events-none"
-            style={{
-              height: `${progress * 100}%`,
-              background: 'linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 30%, #FFFFFF 100%)',
-              transform: 'translateX(-50%)',
-              boxShadow: '0 0 10px rgba(255,255,255,0.35)',
-              transition: 'height 0.12s linear',
-            }}
-          />
-          {/* Glowing travelling head */}
-          <div
-            className="absolute left-0 md:left-1/2 w-2.5 h-2.5 rounded-full pointer-events-none"
-            style={{
-              top: `${progress * 100}%`,
-              background: '#FFFFFF',
-              boxShadow: '0 0 14px rgba(255,255,255,0.9), 0 0 30px rgba(255,255,255,0.4)',
-              transform: 'translate(-50%, -50%)',
-              opacity: progress > 0.005 && progress < 0.995 ? 1 : 0,
-              transition: 'opacity 0.3s, top 0.12s linear',
-            }}
-          />
 
-          {experiences.map((exp, i) => (
-            <ExperienceCard key={i} exp={exp} i={i} />
-          ))}
+        {/* Right timeline */}
+        <div className="lg:col-span-7">
+          <div ref={headRef} className="anim-block anim-fade-up mb-10">
+            <p className="font-mono-tabular text-[12px] text-[#2DD4BF] mb-2">
+              02 / Career & Experience
+            </p>
+            <h2 className="text-[32px] md:text-[38px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#FFFFFF] mb-3">
+              Work Experience
+            </h2>
+            <p className="text-[15px] leading-[1.6] text-[#D1D5DB] max-w-xl">
+              Production delivery across high-traffic luxury e-commerce checkout pipelines, Socket.io real-time platforms, and multi-state insurance portals
+            </p>
+          </div>
+
+          <div ref={timelineRef} className="relative">
+            <div
+              aria-hidden="true"
+              className="absolute left-0 top-5 bottom-5 w-px"
+              style={{ backgroundColor: 'var(--border-hairline)' }}
+            />
+            <div
+              ref={timelineBarRef}
+              aria-hidden="true"
+              className="absolute left-0 top-5 bottom-5 w-[2px] -translate-x-[0.5px] origin-top pointer-events-none"
+              style={{
+                background: 'linear-gradient(to bottom, var(--accent), rgba(45, 212, 191, 0.25))',
+                transform: 'scaleY(0)',
+              }}
+            />
+
+            <div className="space-y-10">
+              {experiences.map((exp, idx) => (
+                <ExperienceCard key={exp.company} exp={exp} index={idx} />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

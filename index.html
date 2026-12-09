@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/portfolio_img.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Primary SEO -->
     <title>J Rajesh | Senior Full Stack Web Developer | React & Next.js</title>
-    <meta name="description" content="J Rajesh — Senior Full Stack Web Developer from Hyderabad, India. Building scalable React.js, Next.js & Node.js applications. Open to full-time roles & freelance projects." />
+    <meta name="description" content="J Rajesh — Senior Full Stack Web Developer in Hyderabad, India building scalable React.js, Next.js & Node.js applications. Open to full-time roles." />
     <meta name="keywords" content="J Rajesh, Full Stack Developer, React Developer, Next.js Developer, Frontend Developer, Hyderabad, JavaScript, Node.js, Portfolio" />
     <meta name="author" content="J Rajesh" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#1C1C1C" />
+    <meta name="theme-color" content="#101114" />
     <link rel="canonical" href="https://www.jrajesh.in/" />
 
-    <!-- Open Graph (LinkedIn, Facebook, WhatsApp, Slack, Discord) -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.jrajesh.in/" />
     <meta property="og:title" content="J Rajesh — Senior Full Stack Web Developer" />
@@ -28,7 +28,7 @@
     <meta property="og:site_name" content="J Rajesh Portfolio" />
     <meta property="og:locale" content="en_IN" />
 
-    <!-- Twitter Card (summary works better for near-square images) -->
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://www.jrajesh.in/" />
     <meta name="twitter:title" content="J Rajesh — Senior Full Stack Web Developer" />
@@ -43,7 +43,7 @@
       "@type": "Person",
       "name": "J Rajesh",
       "url": "https://www.jrajesh.in",
-      "image": "https://www.jrajesh.in/og-image.png",
+      "image": "https://www.jrajesh.in/portfolio_img.png",
       "jobTitle": "Senior Full Stack Web Developer",
       "worksFor": {
         "@type": "Organization",
@@ -62,12 +62,56 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Mr+Dafoe&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" type="image/webp" href="/portfolio_img.webp" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-sans.woff2" crossorigin />
   </head>
-  <body>
-    <div id="root"> </div>
+  <body style="background-color:#101114;color:#ffffff;margin:0">
+    <div id="root">
+      <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:0;color:#2dd4bf">Skip to main content</a>
+      <header style="max-width:72rem;margin:0 auto;padding:1.25rem 2rem;display:flex;justify-content:space-between;align-items:center">
+        <a href="/" style="color:#ffffff;text-decoration:none;font-weight:600">Full Stack Web Developer</a>
+        <nav aria-label="Primary navigation" style="display:flex;gap:1.5rem">
+          <a href="/#experience" style="color:#d1d5db;text-decoration:none">Experience</a>
+          <a href="/#projects" style="color:#d1d5db;text-decoration:none">Projects</a>
+          <a href="/#skills" style="color:#d1d5db;text-decoration:none">Skills</a>
+          <a href="/#contact" style="color:#d1d5db;text-decoration:none">Contact</a>
+        </nav>
+      </header>
+      <main id="main-content" style="max-width:72rem;margin:0 auto;padding:4rem 2rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.65;color:#d1d5db">
+        <section id="home">
+          <p style="color:#2dd4bf;font-size:0.875rem;margin-bottom:0.5rem">Hyderabad, India · Open to roles</p>
+          <h1 style="font-size:3rem;line-height:1.05;margin:0 0 1rem;color:#ffffff">J Rajesh — Senior Full Stack Web Developer</h1>
+          <p>Architecting scalable React.js, Next.js, TypeScript, and Node.js applications for high-traffic commerce and real-time web systems. Currently leading frontend engineering at Brewcode Technologies Pvt Ltd in Hyderabad, India.</p>
+          <p><a href="/#projects" style="color:#2dd4bf">View shipped work</a> · <a href="/#contact" style="color:#2dd4bf">Get in touch</a></p>
+        </section>
+
+        <section id="experience" style="margin-top:3rem">
+          <h2 style="color:#ffffff">Work Experience &amp; Engineering Delivery</h2>
+          <p><strong>Senior Software Engineer — Brewcode Technologies Pvt Ltd (Hyderabad, Jul 2023 – Present):</strong> Lead frontend architecture using React.js and Next.js for scalable customer-facing platforms, own critical checkout, Adyen payment gateway integrations, and conversion flows, and collaborate directly across backend, product, and UI design engineering teams.</p>
+          <p><strong>Frontend Developer — Pericius Technologies (May 2023 – Jun 2023):</strong> Built responsive multi-breakpoint React.js interfaces, converted product design systems into semantic high-performance web applications, and connected UI workflows with backend REST APIs.</p>
+        </section>
+
+        <section id="projects" style="margin-top:3rem">
+          <h2 style="color:#ffffff">Featured Production Platforms</h2>
+          <p><strong>RH.com (Luxury E-Commerce):</strong> Engineered checkout state architecture and integrated the Adyen Drop-in tokenized payment gateway (Cards, Apple Pay, 3DS2 verification) over React.js, GraphQL mutations, and Material UI.</p>
+          <p><strong>Huskertennis.com (Sports Telemetry &amp; Management):</strong> Built a real-time match scoring and player roster platform featuring bidirectional Socket.io live updates powered by Next.js, Tailwind CSS, Redux, Express.js, and MongoDB.</p>
+          <p><strong>King Insurance (18-State Agency Platform):</strong> Delivered responsive client workflows and accessible directory filtering using React.js, JavaScript, HTML5, and CSS3.</p>
+        </section>
+
+        <section id="skills" style="margin-top:3rem">
+          <h2 style="color:#ffffff">Technical Stack &amp; Certifications</h2>
+          <p>Core expertise covers JavaScript, TypeScript, Python, GraphQL, HTML5, CSS3, React.js, Next.js, Redux, Tailwind CSS, Material UI, Node.js, Express.js, JWT authentication, MongoDB, MySQL, Git, GitHub, Postman, Jest, Cypress, AWS, and Firebase. Verified HackerRank credentials in Python (Basic), JavaScript (Intermediate), and SQL (Advanced).</p>
+        </section>
+
+        <section id="contact" style="margin-top:3rem">
+          <h2 style="color:#ffffff">Contact &amp; Availability</h2>
+          <p>Open to senior frontend engineering roles, full-stack product delivery, and web architecture consulting. Reach out via email at <a href="mailto:jakkawar.rajesh.03@gmail.com" style="color:#2dd4bf">jakkawar.rajesh.03@gmail.com</a> or explore <a href="/llms.txt" style="color:#2dd4bf">the concise site summary</a>.</p>
+        </section>
+      </main>
+      <footer style="max-width:72rem;margin:0 auto;padding:2rem;border-top:1px solid rgba(255,255,255,0.1);color:#9ca3af;font-size:0.875rem">
+        <p>Designed &amp; Built by J Rajesh · <a href="/llms.txt" style="color:#d1d5db">llms.txt</a> · <a href="/.well-known/security.txt" style="color:#d1d5db">security.txt</a></p>
+      </footer>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

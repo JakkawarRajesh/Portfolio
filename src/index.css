@@ -1,295 +1,224 @@
 @import "tailwindcss";
 
-*, *::before, *::after { box-sizing: border-box; }
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/instrument-sans.woff2') format('woff2');
+}
 
-html { scroll-behavior: smooth; }
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono.woff2') format('woff2');
+}
 
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #1C1C1C;
-  color: #E5E7EB;
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@font-face {
+  font-family: 'Mr Dafoe';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/mr-dafoe.woff2') format('woff2');
+}
+
+:root {
+  --bg-deep: #0B0C0E;
+  --bg-page: #101114;
+  --bg-card: #17191E;
+  --bg-raised: #20232A;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --border-hairline-strong: rgba(45, 212, 191, 0.48);
+  --text-primary: #FFFFFF;
+  --text-secondary: #D1D5DB;
+  --text-muted: #9CA3AF;
+  --accent: #2DD4BF;
+  --accent-muted: rgba(45, 212, 191, 0.14);
+  --positive: #34D399;
+  --negative: #F87171;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(45, 212, 191, 0.28);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
 #root {
   width: 100%;
   min-height: 100vh;
-  text-align: left;
+  position: relative;
 }
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #1C1C1C; }
-::-webkit-scrollbar-thumb { background: #FFFFFF; border-radius: 3px; }
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
 
-/* ── Scroll Animations ── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(40px); }
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: #2D313B;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Surfaces — opaque charcoal avoids Chromium multi-layer WebGL backdrop blur lag */
+.surface-card {
+  background-color: rgba(21, 23, 28, 0.95);
+  border: 1px solid var(--border-hairline);
+  box-shadow:
+    0 12px 24px -16px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  contain: layout style;
+}
+
+.surface-raised {
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Subtle architectural grid backdrop */
+.canvas-backdrop-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 68% 45%, #000 15%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 68% 45%, #000 15%, transparent 85%);
+}
+
+/* Scroll-triggered section animations (always high-contrast, never hidden at opacity: 0) */
+@keyframes fadeUpIn {
+  from { opacity: 0.88; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes fadeLeft {
-  from { opacity: 0; transform: translateX(-40px); }
+
+@keyframes fadeLeftIn {
+  from { opacity: 0.88; transform: translateX(-18px); }
   to   { opacity: 1; transform: translateX(0); }
 }
-@keyframes fadeRight {
-  from { opacity: 0; transform: translateX(40px); }
+
+@keyframes fadeRightIn {
+  from { opacity: 0.88; transform: translateX(18px); }
   to   { opacity: 1; transform: translateX(0); }
 }
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-@keyframes scaleUp {
-  from { opacity: 0; transform: scale(0.85); }
+
+@keyframes scaleIn {
+  from { opacity: 0.88; transform: scale(0.97); }
   to   { opacity: 1; transform: scale(1); }
 }
 
-.animate-on-scroll {
-  opacity: 0;
+.anim-block {
+  opacity: 1;
 }
-.animate-on-scroll.is-visible {
+
+.anim-block.is-visible {
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-out-expo);
   animation-fill-mode: both;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  animation-duration: 0.7s;
 }
-.fade-up.is-visible    { animation-name: fadeUp; }
-.fade-left.is-visible  { animation-name: fadeLeft; }
-.fade-right.is-visible { animation-name: fadeRight; }
-.fade-in.is-visible    { animation-name: fadeIn; }
-.scale-up.is-visible   { animation-name: scaleUp; }
 
-.delay-100 { animation-delay: 0.1s; }
-.delay-200 { animation-delay: 0.2s; }
-.delay-300 { animation-delay: 0.3s; }
-.delay-400 { animation-delay: 0.4s; }
-.delay-500 { animation-delay: 0.5s; }
-.delay-600 { animation-delay: 0.7s; }
+.anim-fade-up.is-visible { animation-name: fadeUpIn; }
+.anim-fade-left.is-visible { animation-name: fadeLeftIn; }
+.anim-fade-right.is-visible { animation-name: fadeRightIn; }
+.anim-scale.is-visible { animation-name: scaleIn; }
 
+.anim-delay-1 { animation-delay: 80ms; }
+.anim-delay-2 { animation-delay: 160ms; }
+.anim-delay-3 { animation-delay: 240ms; }
 
-/* ── Skill Card 3D Tilt ── */
-.skill-card {
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+/* Animated role switcher */
+@keyframes roleEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.role-enter {
+  animation: roleEnter 420ms var(--ease-out-expo) both;
+}
+
+/* Interactive 3D hover card (only promote compositor layer on active hover) */
+.tilt-card {
+  transition:
+    transform 220ms var(--ease-out-expo),
+    border-color 220ms var(--ease-out-expo),
+    box-shadow 220ms var(--ease-out-expo);
   transform-style: preserve-3d;
+}
+
+.tilt-card:hover {
   will-change: transform;
+  border-color: var(--border-hairline-strong);
+  box-shadow:
+    0 24px 48px -20px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(45, 212, 191, 0.16) inset;
 }
 
-/* ── Scroll Progress / Section Markers ── */
-.scroll-dot-wrap:hover .scroll-dot-label {
-  opacity: 1 !important;
-  transform: translateX(0) !important;
-  color: #E5E7EB !important;
+/* Experience timeline active nodes & connectors */
+.timeline-node {
+  background: var(--bg-page);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  transition:
+    background-color 400ms var(--ease-out-expo),
+    border-color 400ms var(--ease-out-expo),
+    transform 450ms var(--ease-out-expo);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-on-scroll,
-  .animate-on-scroll.is-visible {
-    animation: none !important;
-    opacity: 1 !important;
-  }
+.anim-block.is-visible .timeline-node {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px rgba(45, 212, 191, 0.14);
 }
 
-/* ── Navbar Brand Title ── */
-.brand-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 600;
-  font-size: 1.2rem;
-  letter-spacing: 0.01em;
-  color: #E5E7EB;
-  text-decoration: none;
-}
-
-/* ── Featured Projects ── */
-.project-card {
-  isolation: isolate;
-}
-
-/* Monochrome image, color reveal on hover */
-.project-image {
-  filter: grayscale(100%) contrast(1.08) brightness(0.85);
-  transition: filter 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.project-card:hover .project-image {
-  filter: grayscale(0%) contrast(1) brightness(1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .project-image { transition: none !important; }
-}
-.project-card:hover {
-  border-color: rgba(255, 255, 255, 0.25) !important;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45),
-              0 0 0 1px rgba(255, 255, 255, 0.06) inset;
-}
-
-/* Cursor spotlight overlay */
-.project-spotlight {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.09),
-    transparent 45%
-  );
-  z-index: 2;
-  mix-blend-mode: screen;
-}
-.project-card:hover .project-spotlight {
-  opacity: 1;
-}
-
-/* Editorial project number */
-.project-number {
-  position: absolute;
-  top: -22px;
-  right: 8px;
-  font-family: 'Inter', sans-serif;
-  font-size: 8rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  color: rgba(255, 255, 255, 0.035);
-  z-index: 3;
-  pointer-events: none;
-  transition: color 0.4s ease, transform 0.4s ease;
-}
-.project-card:hover .project-number {
-  color: rgba(255, 255, 255, 0.07);
-  transform: translateY(-2px);
-}
-
-/* Stack chips stagger-in once the card is visible */
-.stack-chip {
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--chip-delay, 0ms),
-              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--chip-delay, 0ms),
-              background 0.2s ease;
-}
-.animate-on-scroll.is-visible .stack-chip {
-  opacity: 1;
-  transform: translateY(0);
-}
-.stack-chip:hover {
-  background: #FFFFFF !important;
-  color: #1C1C1C !important;
-}
-
-/* Tech-stack marquee */
-.tech-marquee {
-  position: relative;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
-          mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
-}
-.tech-marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 2.5rem;
-  animation: techMarquee 35s linear infinite;
-}
-.tech-marquee:hover .tech-marquee-track {
-  animation-play-state: paused;
-}
-.tech-marquee-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 2.5rem;
-  font-family: 'Inter', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.12);
-  white-space: nowrap;
-  transition: color 0.3s ease;
-}
-.tech-marquee-item:hover {
-  color: rgba(255, 255, 255, 0.4);
-}
-.tech-marquee-sep {
-  color: rgba(255, 255, 255, 0.18);
-  font-size: 0.8rem;
-}
-@keyframes techMarquee {
-  to { transform: translateX(-50%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tech-marquee-track { animation: none !important; }
-  .stack-chip { opacity: 1 !important; transform: none !important; transition: none !important; }
-}
-
-/* ── Experience Timeline ── */
-.timeline-dot {
-  background: #1C1C1C;
-  border: 2px solid #4B5563;
-  transform: translateX(-50%) scale(0.8);
-  transition: background 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.timeline-dot::before,
-.timeline-dot::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  opacity: 0;
-  pointer-events: none;
-}
-.animate-on-scroll.is-visible .timeline-dot {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
-  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.08),
-              0 0 18px rgba(255, 255, 255, 0.45);
-  transform: translateX(-50%) scale(1);
-}
-.animate-on-scroll.is-visible .timeline-dot::before {
-  animation: dotRing 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s 1 forwards;
-}
-.animate-on-scroll.is-visible .timeline-dot::after {
-  animation: dotRing 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.6s 1 forwards;
-}
-@keyframes dotRing {
-  0%   { opacity: 0.7; transform: scale(0.6); }
-  100% { opacity: 0;   transform: scale(2.4); }
-}
-
-/* Horizontal connector from timeline → card */
 .timeline-connector {
   height: 1px;
   width: 0;
-  background: linear-gradient(to right, rgba(255,255,255,0.7), rgba(75,85,99,0.2));
-  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
-}
-.timeline-connector-left {
-  right: 50%;
-  margin-right: 8px;
-  background: linear-gradient(to left, rgba(255,255,255,0.7), rgba(75,85,99,0.2));
-}
-.timeline-connector-right {
-  left: 50%;
-  margin-left: 8px;
-}
-.animate-on-scroll.is-visible .timeline-connector {
-  width: 36px;
+  background: linear-gradient(to right, var(--accent), rgba(45, 212, 191, 0.12));
+  transition: width 600ms var(--ease-out-expo) 180ms;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .timeline-dot,
-  .timeline-connector { transition: none !important; }
-  .timeline-dot::before,
-  .timeline-dot::after { animation: none !important; }
+.anim-block.is-visible .timeline-connector {
+  width: 28px;
 }
 
-/* ── Footer Signature ── */
+/* Handwritten Footer Signature */
 .signature-wrap {
   position: relative;
   display: inline-block;
@@ -297,26 +226,26 @@ body {
   line-height: 1;
   vertical-align: baseline;
 }
+
 .signature-text {
   font-family: 'Mr Dafoe', 'Sacramento', 'Brush Script MT', cursive;
-  font-size: 1.9rem;
+  font-size: 2rem;
   font-weight: 400;
-  color: #FFFFFF;
+  color: var(--text-primary);
   letter-spacing: 0.5px;
   display: inline-block;
   transform: rotate(-5deg);
   transform-origin: left bottom;
-  text-shadow: 0 0 24px rgba(255, 255, 255, 0.18);
-  transition: text-shadow 0.4s ease, transform 0.4s ease, color 0.3s ease;
+  transition: transform 300ms var(--ease-out-expo), color 250ms ease;
   position: relative;
   z-index: 2;
-  /* tighter ink feel */
-  -webkit-font-smoothing: antialiased;
 }
+
 .signature-wrap:hover .signature-text {
-  text-shadow: 0 0 28px rgba(255, 255, 255, 0.5);
+  color: var(--accent);
   transform: rotate(-5deg) translateY(-1px);
 }
+
 .signature-flourish {
   position: absolute;
   left: -8px;
@@ -328,35 +257,61 @@ body {
   pointer-events: none;
   z-index: 1;
 }
+
 .signature-flourish .signature-stroke {
   stroke-dasharray: 270;
   stroke-dashoffset: 270;
-  filter: drop-shadow(0 0 4px rgba(255,255,255,0.14));
 }
+
 .signature-flourish .signature-dot {
   opacity: 0;
   transform: scale(0);
   transform-box: fill-box;
   transform-origin: center;
-  filter: drop-shadow(0 0 4px rgba(255,255,255,0.35));
 }
-/* Stroke easing mimics a hand: slow touch-down → speed up → slow lift */
-.animate-on-scroll.is-visible .signature-flourish .signature-stroke {
-  animation: signatureDraw 1.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.55s forwards;
+
+.anim-block.is-visible .signature-flourish .signature-stroke {
+  animation: signatureDraw 1.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.35s forwards;
 }
-/* After the pen lifts, a tiny pause, then a quick tap for the dot */
-.animate-on-scroll.is-visible .signature-flourish .signature-dot {
-  animation: signatureDot 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 2.15s forwards;
+
+.anim-block.is-visible .signature-flourish .signature-dot {
+  animation: signatureDot 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 1.95s forwards;
 }
+
 @keyframes signatureDraw {
   to { stroke-dashoffset: 0; }
 }
+
 @keyframes signatureDot {
   0%   { opacity: 0; transform: scale(0); }
-  60%  { opacity: 1; transform: scale(1.4); }
+  60%  { opacity: 1; transform: scale(1.35); }
   100% { opacity: 1; transform: scale(1); }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .signature-flourish .signature-stroke { stroke-dashoffset: 0 !important; animation: none !important; }
-  .signature-flourish .signature-dot { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .anim-block,
+  .anim-block.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .role-enter,
+  .timeline-node,
+  .timeline-connector,
+  .tilt-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .signature-flourish .signature-stroke {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+
+  .signature-flourish .signature-dot {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
 }

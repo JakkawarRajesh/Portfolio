@@ -1,0 +1,24 @@
+# J Rajesh — Senior Full Stack Web Developer
+
+> Senior Full Stack Web Developer based in Hyderabad, India specializing in React.js, Next.js, TypeScript, Node.js, GraphQL, Socket.io, and scalable web architectures. Leading frontend engineering at Brewcode Technologies Pvt Ltd.
+
+## Portfolio Navigation
+
+- [Home Overview](https://www.jrajesh.in/): Full-stack developer portfolio showcasing experience, production platforms, technical stack, and contact details.
+- [Work Experience](https://www.jrajesh.in/#experience): Frontend leadership at Brewcode Technologies Pvt Ltd and engineering delivery at Pericius Technologies.
+- [Featured Projects](https://www.jrajesh.in/#projects): Shipped work across RH.com, Huskertennis.com, and King Insurance.
+- [Skills & Certifications](https://www.jrajesh.in/#skills): Core technologies and verified HackerRank credentials across Python, JavaScript, and SQL.
+- [Contact](https://www.jrajesh.in/#contact): Availability for senior frontend, full-stack, and architecture consulting roles.
+
+## Featured Production Platforms
+
+- [RH.com](https://rh.com): Luxury e-commerce checkout flow engineering with React.js, GraphQL, Material UI, and Adyen 3DS2 payments.
+- [Huskertennis.com](https://huskertennis.com): Real-time tennis match management and live scoring via Next.js, Tailwind CSS, Redux, Socket.io, Express.js, and MongoDB.
+- [King Insurance](https://www.kingins.com/): Multi-state U.S. insurance platform built with React.js, JavaScript, HTML5, and CSS3.
+
+## Profiles & Discovery
+
+- [GitHub](https://github.com/JakkawarRajesh): Open-source repositories and engineering work.
+- [LinkedIn](https://www.linkedin.com/in/j-rajesh-8a4718271/): Career timeline and professional network.
+- [Dev.to](https://dev.to/jakkawar_rajesh_24d6619ea): Engineering articles and frontend guides.
+- [XML Sitemap](https://www.jrajesh.in/sitemap.xml): Crawl index.
